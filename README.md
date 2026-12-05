@@ -169,11 +169,20 @@ I re-checked the study and re-ran the key comparisons (`src/audit_v1.py`, `src/a
 - **ANN in the six-regressor study.** On the original design at 32 modes: the original setting (Adam, 2500 iterations, each coefficient standardized separately) gives 2.3e-2 and did not converge; 20000 Adam iterations give 1.5e-2; one global target scale gives 2.7e-3; L-BFGS with a global scale and 128 x 128 units converges to 1.5e-3. At 32 modes about 1e-3 of that is truncation.
 - **Sampling strategy, 2D designs, 6 repeats** (POD-GPR, rank min(32, N-1), validation error, `figures/audit_sampling_2d.png`). At 256 solves: random 1.03e-3 ± 0.03e-3, LHS 9.8e-4 ± 0.4e-4, Sobol 8.9e-4 ± 0.14e-4. At 64 and 128 solves Sobol is still the most variable (up to 2.1e-2 at 64). So the old erratic Sobol runs were not a property of Sobol sampling as such: with 3-input designs at 128 solves, validation error was 4e-3 (LHS) and 2.5e-2 (Sobol) on average over 4 repeats, against 1.4e-3 and 1.8e-3 with 2 inputs. The 2D projections of the 3D designs are not worse in space-filling terms, so the cause is the irrelevant third input in the GPR, not the design geometry. At 256 solves all strategies are dominated by 32-mode truncation, so the differences are small.
 - **GPR intervals.** Raw coefficient-space coverage was 83.1% (nominal 90%) and 87.2% (nominal 95%) at 32 modes, 80.2% and 84.7% at 128 modes. Multiplying the predictive sd by a factor chosen on validation (1.42 at 32 modes, 1.57 at 128) gives 90.8% / 95.3% and 90.5% / 95.3% on test. The integrated sd ranks cases by true error with Spearman 0.85 (32 modes) and 0.89 (128 modes).
+
+![Audit sampling sweep](figures/audit_sampling_2d.png)
+
+**Figure 12.** Validation error of POD-GPR against the number of training solves for random, LHS and Sobol designs in the two active inputs (mean ± SD of 6 repeats).
+
 - **Bayesian residual model.** At the 36 sensors (rank 32, 384 validation and test cases) the surrogate residuals have excess kurtosis 4.1 and 97% of sensors reject normality (Shapiro-Wilk, 5%). The residual RMS varies 2.3× across 3 x 3 cells of the parameter box and is largest at high amplitude (7 to 9e-4 against about 4e-4). The single global Gaussian discrepancy is therefore a real simplification. I did not re-run longer MCMC chains.
 
 ## Version 2: fracture channels
 
 A second study adds high-permeability fracture channels (number, length, orientation, contrast) and tests the same recipe, a flux surrogate and a calibrated trust flag with fallback to the full solver. Result in one line: POD-GPR reaches about 2e-2 (256 solves) to 1.5e-2 (512 solves) pressure error, roughly 100 times worse than version 1, and has no clear edge over an NN on POD coefficients. Pressure-derived flux fails and a direct flux surrogate has about 10% error. The conformal bound has correct coverage, but the trust flag only helps at loose tolerances. Details, numbers and limits: [docs/v2_fractures.md](docs/v2_fractures.md).
+
+![Version 2 results](figures/v2_fractures_error_and_trust.png)
+
+**Figure 13.** Left: version 2 pressure error against POD rank for 256 and 512 training solves (solid: total, dashed: truncation, dotted: regression). Right: share of trusted cases that exceed the tolerance, for the conformal trust flag and for random flagging with the same share.
 
 ## What this does not show
 
@@ -195,6 +204,7 @@ A second study adds high-permeability fracture channels (number, length, orienta
 5. **Mesh generalization.** Train at 32 × 32 or 64 × 64 and test at 128 × 128.
 6. **Better Bayesian treatment.** Let the surrogate-error model vary with the parameters (for example a GP on the residuals), use the GPR's own predictive variance, repeat over several training designs, and try a harder inverse problem with more than two unknowns or less informative data.
 7. **Bayesian sensitivity analysis.** Propagate the GPR posterior into the Sobol indices to get intervals that include surrogate uncertainty, which section 2 lacks.
+8. **Surrogates that say when they are unreliable.** Building an MCP server that exposes models as tools for AI agents suggested a surrogate that reports when its prediction cannot be trusted, so an agent can decide to use the fast prediction or to run the full solver. Version 2 contains a first version of this: a calibrated error bound from the GP standard deviation (split conformal prediction) and a fallback rule to the full solver. It has correct coverage but is a weak ranking signal in the fracture case. Open questions: a better error indicator (for example a reduced-basis error estimator), checks under a change of design, and testing the full agent loop with the MCP server.
 
 If any of these overlap with your work, I would be happy to talk.
 
