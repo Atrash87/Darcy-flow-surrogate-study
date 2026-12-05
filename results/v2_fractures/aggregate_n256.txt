@@ -1,0 +1,21 @@
+designs: 3
+8 test=3.15e-02 +- 2.5e-03 truncation=2.38e-02 +- 6.5e-04 regression=2.06e-02 +- 3.2e-03 flux_left=1.62e+00 +- 6.5e-01 flux_interior_mean=1.20e+00 +- 7.8e-02
+16 test=2.61e-02 +- 2.7e-03 truncation=1.51e-02 +- 1.8e-04 regression=2.13e-02 +- 3.3e-03 flux_left=1.51e+00 +- 7.8e-01 flux_interior_mean=8.90e-01 +- 6.0e-02
+32 test=2.37e-02 +- 3.0e-03 truncation=9.20e-03 +- 1.4e-04 regression=2.18e-02 +- 3.3e-03 flux_left=1.72e+00 +- 9.6e-01 flux_interior_mean=6.21e-01 +- 2.1e-02
+48 test=2.31e-02 +- 3.1e-03 truncation=6.83e-03 +- 1.3e-04 regression=2.20e-02 +- 3.2e-03 flux_left=1.78e+00 +- 9.1e-01 flux_interior_mean=5.24e-01 +- 1.5e-02
+64 test=2.29e-02 +- 3.2e-03 truncation=5.61e-03 +- 1.2e-04 regression=2.22e-02 +- 3.2e-03 flux_left=1.79e+00 +- 9.2e-01 flux_interior_mean=4.97e-01 +- 2.2e-02
+flux direct 1.13e-01 +- 1.2e-02 fit s 1.39e+01 +- 8.4e-01 predict ms/case 3.94e-01 +- 2.7e-02
+rank for energy [{'0.99': 19, '0.999': 58, '0.9999': 123, '0.99999': 190}, {'0.99': 17, '0.999': 54, '0.9999': 117, '0.99999': 186}, {'0.99': 19, '0.999': 58, '0.9999': 120, '0.99999': 189}]
+contrast tercile median_error ['8.43e-03 +- 9.0e-04', '9.97e-03 +- 2.2e-03', '1.20e-02 +- 9.0e-04']
+contrast tercile truncation_median ['3.01e-03 +- 7.3e-05', '4.06e-03 +- 3.5e-04', '5.16e-03 +- 1.5e-04']
+contrast tercile max_error ['5.68e-02 +- 6.0e-03', '6.62e-02 +- 2.1e-02', '1.13e-01 +- 2.9e-02']
+by n fractures ['6.78e-03 +- 1.2e-03', '1.01e-02 +- 8.5e-04', '1.41e-02 +- 6.8e-04']
+case error quantiles {'0.5': '9.69e-03 +- 2.2e-04', '0.9': '3.36e-02 +- 2.0e-03', '0.99': '7.59e-02 +- 1.4e-02', '1.0': '1.13e-01 +- 2.9e-02'}
+spearman 4.99e-01 +- 6.1e-02 coverage a=.1 9.05e-01 +- 2.8e-02 a=.05 9.58e-01 +- 2.8e-02 flux cov 9.06e-01 +- 1.6e-02
+tau 0.005 {'trusted_share': '2.60e-03 +- 2.3e-03', 'violations_among_trusted': '0.00e+00 +- 0.0e+00', 'max_error_trusted': '2.68e-03 +- 2.6e-04', 'violations_if_random_same_share': '1.00e+00 +- 0.0e+00', 'violations_among_flagged': '8.20e-01 +- 2.4e-02'}
+tau 0.01 {'trusted_share': '3.12e-02 +- 2.7e-02', 'violations_among_trusted': '4.17e-02 +- 7.2e-02', 'max_error_trusted': '9.17e-03 +- 5.0e-03', 'violations_if_random_same_share': '5.22e-01 +- 1.3e-01', 'violations_among_flagged': '4.98e-01 +- 2.2e-02'}
+tau 0.02 {'trusted_share': '2.36e-01 +- 1.2e-01', 'violations_among_trusted': '7.97e-02 +- 1.1e-02', 'max_error_trusted': '5.10e-02 +- 1.3e-02', 'violations_if_random_same_share': '2.52e-01 +- 8.1e-02', 'violations_among_flagged': '2.61e-01 +- 4.1e-02'}
+tau 0.05 {'trusted_share': '8.02e-01 +- 9.2e-02', 'violations_among_trusted': '1.95e-02 +- 1.3e-02', 'max_error_trusted': '7.64e-02 +- 1.4e-02', 'violations_if_random_same_share': '4.13e-02 +- 1.4e-02', 'violations_among_flagged': '1.34e-01 +- 1.8e-02'}
+pod_nn_32 2.25e-02 +- 4.1e-03 n = 3
+pod_nn_64 2.25e-02 +- 1.1e-03 n = 3
+direct_nn 3.29e-02 +- 3.9e-03 n = 2

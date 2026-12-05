@@ -1,0 +1,42 @@
+[
+ {
+  "variant": "v1 setting: per-mode scaling, Adam, 2500 it, (64,64)",
+  "val": 0.022700118060854844,
+  "test": 0.022805879933794647,
+  "iters": 2500,
+  "converged": false,
+  "seconds": 2
+ },
+ {
+  "variant": "per-mode scaling, Adam, 20000 it",
+  "val": 0.014670546497057181,
+  "test": 0.015245455609393365,
+  "iters": 20000,
+  "converged": false,
+  "seconds": 20
+ },
+ {
+  "variant": "one global scale, Adam, 20000 it",
+  "val": 0.0022899721982477033,
+  "test": 0.002714858160368524,
+  "iters": 20000,
+  "converged": false,
+  "seconds": 21
+ },
+ {
+  "variant": "one global scale, L-BFGS, (64,64)",
+  "val": 0.00174617951632971,
+  "test": 0.0018441867696046435,
+  "iters": 5000,
+  "converged": false,
+  "seconds": 6
+ },
+ {
+  "variant": "one global scale, L-BFGS, (128,128)",
+  "val": 0.0013708511022604833,
+  "test": 0.0015212338024398998,
+  "iters": 4089,
+  "converged": true,
+  "seconds": 13
+ }
+]

@@ -1,0 +1,42 @@
+REPEATED-DESIGN RANK CURVE (mean over 5 designs; sd in second table)
+ metric  flux_interior_mean  flux_left  regression  test_pressure  truncation  val_pressure
+rank                                                                                      
+8                1.816e-02  1.122e-01   8.902e-05      1.560e-02   1.560e-02     1.581e-02
+16               2.941e-03  3.289e-02   9.875e-05      4.395e-03   4.393e-03     4.359e-03
+32               9.910e-04  1.024e-02   1.068e-04      9.677e-04   9.613e-04     1.009e-03
+48               1.604e-04  4.115e-03   1.103e-04      3.465e-04   3.271e-04     3.588e-04
+64               1.089e-04  1.430e-03   1.171e-04      1.532e-04   9.699e-05     1.686e-04
+96               1.036e-04  1.031e-03   1.259e-04      1.294e-04   2.928e-05     1.450e-04
+128              1.035e-04  1.017e-03   1.287e-04      1.290e-04   8.240e-06     1.446e-04 
+ metric  flux_interior_mean  flux_left  regression  test_pressure  truncation  val_pressure
+rank                                                                                      
+8                  9.4e-04    1.6e-02     2.6e-05        2.4e-04     2.4e-04       1.2e-04
+16                 5.9e-04    1.7e-03     3.4e-05        1.3e-04     1.3e-04       9.3e-05
+32                 2.0e-04    1.8e-03     3.3e-05        5.3e-05     5.3e-05       3.3e-05
+48                 9.3e-05    1.1e-03     3.4e-05        4.2e-05     4.1e-05       2.8e-05
+64                 4.4e-05    3.6e-04     3.3e-05        2.9e-05     1.2e-05       4.5e-05
+96                 4.5e-05    5.4e-04     3.4e-05        3.3e-05     5.2e-06       5.2e-05
+128                4.5e-05    5.3e-04     3.4e-05        3.4e-05     2.0e-06       5.2e-05
+direct flux GPR 7.861492136056482e-05 3.602797976540213e-05
+coverage rank 32 raw_90 0.831 +- 0.016
+coverage rank 32 recal_90 0.908 +- 0.011
+coverage rank 32 raw_95 0.872 +- 0.015
+coverage rank 32 recal_95 0.953 +- 0.008
+coverage rank 32 scale_90 1.420 +- 0.060
+sd-vs-error rank 32 spearman 0.845 +- 0.020
+sd-vs-error rank 32 mean_ratio_err_over_sd 0.997 +- 0.151
+coverage rank 128 raw_90 0.802 +- 0.005
+coverage rank 128 recal_90 0.905 +- 0.007
+coverage rank 128 raw_95 0.847 +- 0.005
+coverage rank 128 recal_95 0.953 +- 0.005
+coverage rank 128 scale_90 1.570 +- 0.068
+sd-vs-error rank 128 spearman 0.891 +- 0.019
+sd-vs-error rank 128 mean_ratio_err_over_sd 1.092 +- 0.087
+direct_nn test_pressure 9.066e-03 +- 2.3e-03 (n=3)
+direct_nn flux_left 2.624e-02 +- 5.1e-03 (n=3)
+pod_nn_32 test_pressure 1.700e-03 +- 2.5e-04 (n=3)
+pod_nn_32 regression 1.372e-03 +- 3.0e-04 (n=3)
+pod_nn_32 flux_left 1.110e-02 +- 1.4e-04 (n=3)
+pod_nn_96 test_pressure 1.537e-03 +- 5.5e-04 (n=3)
+pod_nn_96 regression 1.537e-03 +- 5.5e-04 (n=3)
+pod_nn_96 flux_left 6.845e-03 +- 1.2e-03 (n=3)
